@@ -6,3 +6,5 @@ zcmm
 mongod-keyfile
 openssl.cnf
 user-setup.sh
+cert.pem
+key.pem
