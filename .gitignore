@@ -8,3 +8,5 @@ openssl.cnf
 user-setup.sh
 cert.pem
 key.pem
+frontend/public/setup/lists/combined_directories.txt
+frontend/public/setup/lists/milw0rm-dictionary.txt

@@ -38,10 +38,21 @@ sudo docker run -d --restart=always \
   mongo:$MONGO_VERSION --replSet $REPLSET --keyFile /etc/mongod-keyfile
 
 echo "[5/7] Aguardando MongoDB iniciar..."
-sleep 1
+sleep 10
 
 HOST_IP=$(ip -4 addr show | awk '/inet / && $2 !~ /^127/ && $2 !~ /^172\\./ {print $2}' | cut -d/ -f1 | head -n1)
 echo "IP externo detectado: $HOST_IP"
+
+# Inicia o replica set sem autenticação (primeira vez)
+sudo docker exec -i $MONGO_CONTAINER mongosh --host localhost --eval "
+try {
+  var cfg = {
+    _id: '$REPLSET',
+    members: [{_id: 0, host: '$HOST_IP:$MONGO_PORT'}]
+  };
+  rs.initiate(cfg);
+} catch(e) {}
+" || true
 
 echo "[7/7] Inicializando ou corrigindo Replica Set..."
 sudo docker exec -i $MONGO_CONTAINER mongosh --host localhost -u $MONGO_USER -p "$MONGO_PASS" --authenticationDatabase admin --eval "
@@ -62,13 +73,13 @@ try {
 
 # Aguarda o MongoDB se tornar PRIMARY antes do restore
 echo "[8/8] Aguardando MongoDB se tornar PRIMARY..."
-for i in {1..8}; do
+for i in {1..12}; do
   IS_PRIMARY=$(sudo docker exec -i $MONGO_CONTAINER mongosh --quiet --host localhost -u $MONGO_USER -p "$MONGO_PASS" --authenticationDatabase admin --eval "rs.isMaster().ismaster" 2>/dev/null | grep true || true)
   if [ "$IS_PRIMARY" != "" ]; then
     echo "MongoDB está PRIMARY, prosseguindo com o restore."
     break
   fi
-  echo "Aguardando estado PRIMARY... ($i/8)"
+  echo "Aguardando estado PRIMARY... ($i/12)"
   sleep 1
 done
 
