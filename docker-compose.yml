@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  backend:
+    build: ./backend
+    restart: always
+    ports:
+      - "4433:4433"
+      - "5555:5555"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./backend/keys:/app/keys
+      - ./backend/flags:/app/flags
+    deploy:
+      resources:
+        limits:
+          cpus: '1.75'
+          memory: 1G
+
+  frontend:
+    build: ./frontend
+    restart: always
+    ports:
+      - "443:443"
+    volumes:
+      - ./frontend/.env:/app/.env
+    deploy:
+      resources:
+        limits:
+          cpus: '1.25'
+          memory: 512M

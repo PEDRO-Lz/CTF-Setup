@@ -1,0 +1,1 @@
+A page de login para admin já está funcionando no frontend também. Preciso trocar a senha.

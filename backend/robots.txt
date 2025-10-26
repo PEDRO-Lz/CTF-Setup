@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /S3CR3T_90238asaw126
+Disallow: /mypassword_2183asopa902

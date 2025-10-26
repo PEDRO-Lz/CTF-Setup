@@ -1,0 +1,68 @@
+#!/bin/bash
+
+set -e
+
+LISTS_PATH="lists"
+HOME_TARGET="$HOME"
+HOST_IP="192.168.0.84"
+HOST_DNS="ctfctism.local"
+
+echo "[*] Atualizando sistema..."
+sudo apt update
+
+echo "[*] Instalando utilitários básicos (curl, wget, vim, nano, nmap, openssh-server, hydra, wireshark)..."
+sudo apt install -y curl wget vim nano nmap openssh-server hydra wireshark
+
+echo "[*] Instalando Go 1.22.3..."
+wget https://go.dev/dl/go1.22.3.linux-amd64.tar.gz
+sudo tar -C /usr/local -xzf go1.22.3.linux-amd64.tar.gz
+rm go1.22.3.linux-amd64.tar.gz
+
+echo "[*] Configurando PATH para Go..."
+if ! grep -q "/usr/local/go/bin" ~/.bashrc; then
+    echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin' >> ~/.bashrc
+fi
+export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
+
+echo "[*] Instalando Gobuster via Go..."
+go install github.com/OJ/gobuster/v3@latest
+
+echo "[*] Instalação concluída!"
+echo "Obs: Para acessar o Gobuster, recarregue o bash com 'source ~/.bashrc' ou abra um novo terminal."
+
+echo "[*] Escrevendo certificado temporário..."
+cat > /tmp/ctfctism-cert.pem <<'CERTEND'
+-----BEGIN CERTIFICATE-----
+MIIC6DCCAdCgAwIBAgIULe4Y/j7N0PBHCz/KGqlnrHlpTAQwDQYJKoZIhvcNAQEL
+BQAwFDESMBAGA1UEAwwJJlNBUkMyMDI1MB4XDTI1MTAyNjAyMjIzMVoXDTI1MTEy
+NTAyMjIzMVowFDESMBAGA1UEAwwJJlNBUkMyMDI1MIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEA3BPYK0xSTXuw+0bBeb82KsMF7N9ZxGsK8TE+D9tMrW2t
+iqji2U6Vtvcup8PpEaSsnInYCA3BySXlKPC13JRQGew+JVYsLnTMWCWn+VCvDDFN
+qrmZNI+7pUAwW8Lv6mj4Gyazuf/ywtrG67u+j5riC0KyGT5a9adxGosRytHZEWM+
+Z1pNKwES+lUoGvUCrsn5WCtWlzOKYhY2GOChrdQIIWuafEhcUrmswMUeifzyViYH
+8fnJcC/bHVn+6JbnmiP2Zah6R+6cIyYwz0rBT4ofNTPet4QvPq4kW1uUjgU4rMqn
+mQ3VJIsf/mYuWz1EAIgtuSKe3k3MKwFbb7KDBYEAkQIDAQABozIwMDAPBgNVHREE
+CDAGhwSsEgABMB0GA1UdDgQWBBQWbBYU7HDjaGTzlejdE0tH9pvQHTANBgkqhkiG
+9w0BAQsFAAOCAQEAkF9Tn2ORPRUnWFOozmqPriuEFqH/Q+pbDUk14wFtDwPGLhkX
+HS1+higte/eWMte8EWMimvbcmHH2zKVj9sorkHnCnpHnrWEZ06f+pDKxfDr4KKed
+3+d9Ts6IsFwoKEWbVzkNHhjBPdZ3GL3frMzrsg8wFhwimXly93pOOJttW6zqJ2yR
+WEzenLy0e4UdaTvZaO7ODnYQZvXpXYIMGQKxYFH1E9lwY3BungTQ35Z68ycUAGas
+kLmXDCVEdwmfNYglBmxFKOTzDuyXUD9rXmMdilZUDqSIc2C7M5zbFZnZS4QXvxJu
+2/z9L4dwK1V4SqcvD2bdk5lAcHweIoR+zTOUYQ==
+-----END CERTIFICATE-----
+CERTEND
+
+sudo cp /tmp/ctfctism-cert.pem /usr/local/share/ca-certificates/ctfctism-cert.crt
+sudo update-ca-certificates
+
+echo "[*] Copiando listas para \$HOME_TARGET..."
+cp "\$LISTS_PATH"/* "\$HOME_TARGET/"
+
+echo "[*] Adicionando \$HOST_IP \$HOST_DNS ao /etc/hosts..."
+if ! grep -q "\$HOST_DNS" /etc/hosts; then
+    echo "\$HOST_IP \$HOST_DNS" | sudo tee -a /etc/hosts
+else
+    echo "Entrada já existe em /etc/hosts."
+fi
+
+echo "[*] Pronto! Agora você pode acessar pelo navegador: https://\$HOST_DNS"

@@ -1,0 +1,8 @@
+*.env
+dist
+node_modules
+cmm
+zcmm
+mongod-keyfile
+openssl.cnf
+user-setup.sh
