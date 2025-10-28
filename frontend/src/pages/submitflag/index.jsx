@@ -25,7 +25,7 @@ function SubmitFlag() {
         localStorage.removeItem("token")
         const bloqueado = tempoEsgotado || !timer.running
     }
-    // Verifica se o usuário é admin
+
     function isAdmin() {
         try {
             const tokenData = JSON.parse(atob(token.split('.')[1]))
@@ -49,7 +49,7 @@ function SubmitFlag() {
     }
 
     useEffect(() => {
-        document.title = "Enviar Flag"
+        document.title = "CTF-SARC-2025 | SF"
         async function fetchFlagsAndSubmits() {
             try {
                 const { data: flagsData } = await api.get("/flags", {
@@ -151,7 +151,13 @@ function SubmitFlag() {
     const Completionist = () => <span className="text-green-400">Tempo esgotado!</span>
 
     return (
-        <div className="flex justify-center items-center min-h-screen bg-[#000000]">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-black/60">
+            <div className="flex flex-col items-center mb-8">
+                <div className="flex flex-row items-center gap-10 mb-2">
+                    <img src="/sarc2025-logo.png" alt="SARC 2025" className="w-64 h-32 object-contain" />
+                    <img src="/ctism.png" alt="CTISM" className="w-64 h-32 object-contain" />
+                </div>
+            </div>
             <div className="absolute top-4 right-4 flex gap-2">
                 {isAdmin() && (
                     <button
@@ -168,12 +174,12 @@ function SubmitFlag() {
                     Sair
                 </button>
             </div>
-
-            <div className="max-w-md w-full p-8 border border-red-600 rounded-lg shadow-lg bg-[#000000]">
-                <h2 className="text-2xl font-bold mb-2 text-center text-white">Enviar Flag</h2>
+            <div className="max-w-md w-full p-8 border border-blue-600 rounded-lg shadow-lg bg-[#181c2f] relative">
+                 <h1 className="text-3xl font-bold text-center text-white tracking-wide mb-1">CTF-SARC-2025</h1>
+                <h2 className="text-2xl font-bold mb-6 text-center text-white">Enviar Flag</h2>
                 {/* Cronômetro */}
                 <div className="mb-4 text-center text-white">
-                    <span className="mr-2 text-sm text-gray-300">Cronômetro:</span>
+                    <span className="mr-2 text-sm text-gray-300">Tempo:</span>
                     {timer.running && timer.endAt ? (
                         <Countdown date={timer.endAt} onComplete={() => setTempoEsgotado(true)}>
                             <Completionist />
@@ -193,8 +199,8 @@ function SubmitFlag() {
                             : bloqueado
                                 ? "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-gray-700 border-gray-500"
                                 : status === "error"
-                                    ? "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-gray-600 border-red-500"
-                                    : "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-[#000000] border-red-600"
+                                    ? "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-gray-600 border-blue-500"
+                                    : "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-[#000000] border-blue-600"
 
                     const buttonClass =
                         submittedValue
@@ -202,8 +208,8 @@ function SubmitFlag() {
                             : bloqueado
                                 ? "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-gray-700 text-gray-300"
                                 : status === "error"
-                                    ? "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-gray-700 hover:bg-red-600 text-white"
-                                    : "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-red-700 hover:bg-red-600 text-white"
+                                    ? "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-red-700 hover:bg-red-600 text-white"
+                                    : "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-blue-700 hover:bg-blue-600 text-white"
 
                     return (
                         <form

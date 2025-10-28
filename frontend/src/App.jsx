@@ -13,21 +13,31 @@ import SetupDownloads from "./pages/Setup.jsx"
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Cadastro />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/protegido" element={<ListarUsuarios />} />
-        <Route path="/submit-flag" element={<SubmitFlag />} />
-        <Route path="/ranking" element={<Ranking />} />
-        <Route path="/admin" element={<AdminLogin />} />
-        <Route path="/flag" element={<AdminSuccess />} />
-        <Route path="/parabens" element={<Parabens />} />
-        <Route path="/tempo-acabou" element={<TempoAcabou />} />
-        <Route path="/admin-panel" element={<AdminPanel />} />
-        <Route path="/setup" element={<SetupDownloads />} />
-      </Routes>
-    </BrowserRouter>
+    <>
+      <div className="fixed inset-0 -z-10">
+        <img
+          src="/ctism-bg.png"
+          alt="Fundo CTISM"
+          className="w-full h-full object-cover object-center opacity-60"
+          style={{ filter: "blur(1px)" }}
+        />
+      </div>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Cadastro />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/protegido" element={<ListarUsuarios />} />
+          <Route path="/submit-flag" element={<SubmitFlag />} />
+          <Route path="/ranking" element={<Ranking />} />
+          <Route path="/admin" element={<AdminLogin />} />
+          <Route path="/flag" element={<AdminSuccess />} />
+          <Route path="/parabens" element={<Parabens />} />
+          <Route path="/tempo-acabou" element={<TempoAcabou />} />
+          <Route path="/admin-panel" element={<AdminPanel />} />
+          <Route path="/setup" element={<SetupDownloads />} />
+        </Routes>
+      </BrowserRouter>
+    </>
   )
 }
 

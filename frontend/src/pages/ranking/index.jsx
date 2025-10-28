@@ -13,7 +13,7 @@ function Ranking() {
     const navigate = useNavigate()
 
     useEffect(() => {
-        document.title = "Ranking"
+        document.title = "CTF-SARC-2025 | Ranking"
         const userRole = getRoleFromToken()
         setRole(userRole)
         if (userRole !== "ADMIN") {
@@ -84,15 +84,22 @@ function Ranking() {
     if (role !== "ADMIN") return null
 
     return (
-        <div className="flex justify-center items-center min-h-screen bg-black">
-            <div className="max-w-2xl w-full p-8 border border-red-600 rounded-lg shadow-lg bg-black">
-                <h2 className="text-2xl font-bold mb-2 text-center text-white">Ranking de Usuários</h2>
+        <div className="min-h-screen flex flex-col items-center pt-16 bg-black/60">
+            <div className="flex flex-col items-center mb-8">
+                <div className="flex flex-row items-center gap-10 mb-2">
+                    <img src="/sarc2025-logo.png" alt="SARC 2025" className="w-64 h-32 object-contain" />
+                    <img src="/ctism.png" alt="CTISM" className="w-64 h-32 object-contain" />
+                </div>
+            </div>
+            <div className="max-w-2xl w-full p-8 border border-blue-600 rounded-lg shadow-lg bg-[#181c2f]">
+                <h1 className="text-3xl font-bold text-center text-white tracking-wide mb-1">CTF-SARC-2025</h1>
+                <h2 className="text-2xl font-bold mb-2 text-center text-white">Ranking</h2>
                 {/* Cronômetro */}
                 <div className="mb-6 text-center text-white">
                     <span className="mr-2 text-sm text-gray-300">Cronômetro:</span>
                     {timer.running && timer.endAt ? (
                         <Countdown date={timer.endAt} onComplete={fetchTimer}>
-                            <Completionist />
+                            <span className="text-green-400">Tempo esgotado!</span>
                         </Countdown>
                     ) : (
                         <span className="text-gray-400">Nenhum cronômetro ativo</span>
@@ -106,7 +113,7 @@ function Ranking() {
                                 layoutId={user.id}
                                 layout
                                 transition={{ type: "spring", stiffness: 150, damping: 15 }}
-                                className="bg-red-900 p-4 rounded-md text-white shadow-md"
+                                className="bg-blue-900 p-4 rounded-md text-white shadow-md"
                             >
                                 <p className="font-semibold">{index + 1}. {user.name}</p>
                                 <p className="text-base text-gray-300">Pontuação: {user.score}</p>
@@ -114,6 +121,7 @@ function Ranking() {
                         ))}
                     </AnimatePresence>
                 </ul>
+                <p className="mt-8 text-xs font-light text-center text-white tracking-wide mb-0">| Grupo GRIPI |</p>
             </div>
         </div>
     )
