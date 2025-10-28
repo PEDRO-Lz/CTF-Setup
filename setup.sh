@@ -100,15 +100,17 @@ chmod +x scripts/user-setup.sh
 cp scripts/user-setup.sh -r scripts/lists/ frontend/public/setup
 
 ./scripts/mongo/mongodb.sh
+
+docker-compose down -v --remove-orphans
 docker-compose up --build -d
 
-echo "Aguardando o container do frontend iniciar..."
-until docker exec ctf_ctism_frontend_1 ls /app/index.html >/dev/null 2>&1; do
+echo "Aguardando o Vite dev server iniciar..."
+until docker exec ctf-setup_frontend_1 pgrep -f "vite" >/dev/null 2>&1; do
   sleep 1
 done
 
 BACKEND_URL="$(grep VITE_API_URL frontend/.env | cut -d'=' -f2)/console-flag"
-docker exec ctf_ctism_frontend_1 sh -c "\
+docker exec ctf-setup_frontend_1 sh -c "\
 BASE64_URL=\$(node -e \"console.log(Buffer.from('$BACKEND_URL').toString('base64'))\"); \
 sed -i \"s|atob(\\\"\\\")|atob(\\\"\$BASE64_URL\\\")|g\" /app/index.html"
 
