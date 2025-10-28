@@ -95,10 +95,11 @@ function SubmitFlag() {
                 { flag: flagValue, flagName },
                 { headers: { Authorization: `Bearer ${token}` } }
             )
+            const msg = data.message?.toLowerCase() || ""
             if (
-                data.message?.toLowerCase().includes('correta') ||
-                data.message?.toLowerCase().includes('parabéns') ||
-                data.message?.toLowerCase().includes('sucesso') ||
+                msg.includes('correta') ||
+                msg.includes('parabéns') ||
+                msg.includes('sucesso') ||
                 data.success
             ) {
                 setFlagStatus((prev) => ({ ...prev, [flagName]: "success" }))
@@ -114,17 +115,16 @@ function SubmitFlag() {
                 if (minhasFlags.enviadas === minhasFlags.total) {
                     window.location.href = "/parabens"
                 }
-            } else {
-                setFlagStatus((prev) => ({ ...prev, [flagName]: "error" }))
-                setFlagMessages((prev) => ({ ...prev, [flagName]: "❌ Flag Errada!" }))
-                setTimeout(() => {
-                    setFlagStatus((prev) => ({ ...prev, [flagName]: "idle" }))
-                    setFlagMessages((prev) => ({ ...prev, [flagName]: "" }))
-                }, 2000)
             }
         } catch (err) {
-            setFlagStatus((prev) => ({ ...prev, [flagName]: "error" }))
-            setFlagMessages((prev) => ({ ...prev, [flagName]: "❌ Erro ao enviar" }))
+            let backendMsg = ""
+            if (err.response && err.response.data && err.response.data.message) {
+                backendMsg = err.response.data.message.toLowerCase()
+            }
+            if (backendMsg.includes('incorreta') || backendMsg.includes('errada')) {
+                setFlagStatus((prev) => ({ ...prev, [flagName]: "error" }))
+                setFlagMessages((prev) => ({ ...prev, [flagName]: "❌ Flag Errada!" }))
+            }
             setTimeout(() => {
                 setFlagStatus((prev) => ({ ...prev, [flagName]: "idle" }))
                 setFlagMessages((prev) => ({ ...prev, [flagName]: "" }))
@@ -175,7 +175,7 @@ function SubmitFlag() {
                 </button>
             </div>
             <div className="max-w-md w-full p-8 border border-blue-600 rounded-lg shadow-lg bg-[#181c2f] relative">
-                 <h1 className="text-3xl font-bold text-center text-white tracking-wide mb-1">CTF-SARC-2025</h1>
+                <h1 className="text-3xl font-bold text-center text-white tracking-wide mb-1">CTF-SARC-2025</h1>
                 <h2 className="text-2xl font-bold mb-6 text-center text-white">Enviar Flag</h2>
                 {/* Cronômetro */}
                 <div className="mb-4 text-center text-white">
@@ -192,7 +192,6 @@ function SubmitFlag() {
                     const submittedValue = submittedFlags[flag.id]
                     const status = flagStatus[flag.name] || "idle"
                     const btnMsg = flagMessages[flag.name] || "Enviar Flag"
-
                     const inputClass =
                         submittedValue
                             ? "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-green-800 border-green-500"
@@ -201,7 +200,6 @@ function SubmitFlag() {
                                 : status === "error"
                                     ? "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-gray-600 border-blue-500"
                                     : "w-full px-3 py-2 border rounded-md focus:outline-none text-white transition-all duration-300 bg-[#000000] border-blue-600"
-
                     const buttonClass =
                         submittedValue
                             ? "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-green-700 hover:bg-green-600 text-white"
@@ -210,7 +208,6 @@ function SubmitFlag() {
                                 : status === "error"
                                     ? "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-red-700 hover:bg-red-600 text-white"
                                     : "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-blue-700 hover:bg-blue-600 text-white"
-
                     return (
                         <form
                             key={flag.id}

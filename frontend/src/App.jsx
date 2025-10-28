@@ -10,6 +10,7 @@ import Parabens from "./pages/submitflag/Parabens"
 import TempoAcabou from "./pages/submitflag/TempoAcabou"
 import AdminPanel from "./pages/AdmPainel"
 import SetupDownloads from "./pages/Setup.jsx"
+import NotFound from "./pages/NotFound"
 
 function App() {
   return (
@@ -35,6 +36,7 @@ function App() {
           <Route path="/tempo-acabou" element={<TempoAcabou />} />
           <Route path="/admin-panel" element={<AdminPanel />} />
           <Route path="/setup" element={<SetupDownloads />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
     </>

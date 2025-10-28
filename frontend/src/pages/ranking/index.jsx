@@ -115,8 +115,12 @@ function Ranking() {
                                 transition={{ type: "spring", stiffness: 150, damping: 15 }}
                                 className="bg-blue-900 p-4 rounded-md text-white shadow-md"
                             >
-                                <p className="font-semibold">{index + 1}. {user.name}</p>
-                                <p className="text-base text-gray-300">Pontuação: {user.score}</p>
+                                <p className="flex justify-between items-center w-full font-semibold">
+                                    <span className="mx-auto text-center">
+                                        {index + 1}º {user.name}
+                                    </span>
+                                    <span className="text-gray-300 ml-4 whitespace-nowrap">{user.score} Pontos</span>
+                                </p>
                             </motion.li>
                         ))}
                     </AnimatePresence>
