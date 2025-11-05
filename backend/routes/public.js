@@ -28,8 +28,8 @@ router.post('/cadastro', publicLimiter, async (req, res) => {
             return res.status(409).json({ message: 'Nome de usuário já existe' })
         }
 
-        if((user.name).length > 25){
-            return res.status(400).json({ message: 'Nome deve ter até 25 caracteres'})
+        if ((user.name).length > 25) {
+            return res.status(400).json({ message: 'Nome deve ter até 25 caracteres' })
         }
 
         const salt = await bcrypt.genSalt(10)
@@ -73,6 +73,39 @@ router.post('/login', authLimiter, async (req, res) => {
     }
 })
 
+router.get('/ranking', async (req, res) => {
+    try {
+        const users = await prisma.user.findMany({
+            select: { id: true, name: true, score: true, role: true }
+        })
+
+        const flagTimes = await prisma.flagUser.groupBy({
+            by: ['userId'],
+            _max: { submittedAt: true }
+        })
+
+        const ranking = users.map(user => {
+            const timeObj = flagTimes.find(f => f.userId === user.id)
+            return {
+                ...user,
+                lastFlagTime: timeObj?._max?.submittedAt || null
+            }
+        })
+
+        ranking.sort((a, b) => {
+            if (b.score !== a.score) return b.score - a.score
+            if (!a.lastFlagTime && !b.lastFlagTime) return 0
+            if (!a.lastFlagTime) return 1
+            if (!b.lastFlagTime) return -1
+            return new Date(a.lastFlagTime) - new Date(b.lastFlagTime)
+        })
+
+        res.json({ ranking })
+    } catch (err) {
+        console.error(err)
+        res.status(500).json({ error: 'Erro ao buscar ranking' })
+    }
+})
 
 router.get('/console-flag', publicLimiter, async (req, res) => {
     const referer = req.get('referer')
