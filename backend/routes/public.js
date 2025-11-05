@@ -83,7 +83,7 @@ router.get('/console-flag', publicLimiter, async (req, res) => {
     }
     try {
         const flag = await prisma.flag.findUnique({
-            where: { name: "flag4" }
+            where: { name: "flag5" }
         })
 
         if (!flag) {
