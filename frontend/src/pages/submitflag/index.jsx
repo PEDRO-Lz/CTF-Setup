@@ -141,7 +141,15 @@ function SubmitFlag() {
                     headers: { Authorization: `Bearer ${token}` }
                 }
             )
-            setMessageCookie("Você pegou a flag! 🍪");
+            const res = await api.get(
+                atob("L2Nvb2tpZS1mbGFn"),
+                {
+                    withCredentials: true,
+                    headers: { Authorization: `Bearer ${token}` }
+                }
+            )
+            const flagValue = res.data.flag || res.data || "valor_da_flag";
+            document.cookie = `flag=${flagValue}; path=/; SameSite=None; Secure`
             await fetchMinhasFlags()
         } catch (err) {
             setMessageCookie("Erro ao pegar a flag!");

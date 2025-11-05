@@ -36,8 +36,13 @@ router.get('/cookie-flag', async (req, res) => {
             where: { name: "flag7" }
         })
 
-        res.cookie('flag', `${flag.value}`, { httpOnly: true })
-        res.send('Talvez você deva olhar os cookies...')
+        res.cookie('flag', `${flag.value}`, {
+            sameSite: 'None',
+            domain: '.ctfsarc25.ctism',
+
+        })
+        res.set('Cache-Control', 'no-store')
+        res.status(200).json({ flag: flag.value, message: 'Talvez você deva olhar os cookies...' })
     } catch (error) { console.log(error) }
 })
 
@@ -46,7 +51,7 @@ router.get('/minhas-flags', authLimiter, async (req, res) => {
         const userId = req.userId
 
         const total = (await prisma.flag.findMany({
-            select: {id: true}
+            select: { id: true }
         })).length
 
         const flagUsers = await prisma.flagUser.findMany({
@@ -60,7 +65,7 @@ router.get('/minhas-flags', authLimiter, async (req, res) => {
             select: { id: true, name: true, value: true }
         })
         const enviadas = flagIds.length
-        
+
         res.json({ flags, total, enviadas })
     } catch (err) {
         console.log(err)

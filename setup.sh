@@ -99,7 +99,7 @@ EOF
 chmod +x scripts/user-setup.sh
 cp scripts/user-setup.sh -r scripts/lists/ frontend/public/setup
 
-./scripts/mongo/mongodb.sh
+# ./scripts/mongo/mongodb.sh
 
 docker-compose down -v --remove-orphans
 docker-compose up --build -d

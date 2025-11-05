@@ -14,8 +14,8 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '1.75'
-          memory: 1G
+          cpus: '2'
+          memory: 4G
 
   frontend:
     build: ./frontend
@@ -27,5 +27,5 @@ services:
     deploy:
       resources:
         limits:
-          cpus: '1.25'
-          memory: 512M
+          cpus: '2'
+          memory: 4G
