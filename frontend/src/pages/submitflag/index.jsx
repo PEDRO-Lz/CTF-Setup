@@ -244,7 +244,7 @@ function SubmitFlag() {
                             </div>
                             <input
                                 ref={(el) => (flagRefs.current[flag.name] = el)}
-                                placeholder={`Digite a flag de ${flag.name}`}
+                                placeholder={`Digite a ${flag.name}`}
                                 type="text"
                                 className={inputClass}
                                 defaultValue={submittedValue ? submittedValue : ""}
