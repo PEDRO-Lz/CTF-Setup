@@ -258,7 +258,7 @@ ZmxhZ19yZWRlczk0MXdjYntjdGlzbV9zYXJjfQ==
   const NOMEDAFUNCAO = "ZmxhZ2NvbnNvbGVuYXY="
   const code = `
     window[atob("${NOMEDAFUNCAO}")] = async function () {
-      const res = await fetch(atob(""), {
+      const res = await fetch(atob("aHR0cHM6Ly8xNzIuMjIuMC45MDo0NDMzL2NvbnNvbGUtZmxhZw=="), {
         headers: { "X-CTF-Secret": "s3cr3t_console" }
       })
       const data = await res.json()

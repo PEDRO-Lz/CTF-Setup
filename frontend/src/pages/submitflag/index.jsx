@@ -9,6 +9,7 @@ function SubmitFlag() {
     const [flagStatus, setFlagStatus] = useState({})
     const [flagMessages, setFlagMessages] = useState({})
     const [messageCookie, setMessageCookie] = useState("")
+    const [cookieStatus, setCookieStatus] = useState("idle")
     const flagRefs = useRef({})
     const [timer, setTimer] = useState({ running: false, endAt: null })
     const [tempoEsgotado, setTempoEsgotado] = useState(false)
@@ -23,7 +24,6 @@ function SubmitFlag() {
 
     function handleLogout() {
         localStorage.removeItem("token")
-        const bloqueado = tempoEsgotado || !timer.running
     }
 
     function isAdmin() {
@@ -134,17 +134,28 @@ function SubmitFlag() {
 
     async function handleGetCookieFlag() {
         try {
-            await api.get(
+            const res = await api.get(
                 atob("L2Nvb2tpZS1mbGFn"),
                 {
                     withCredentials: true,
                     headers: { Authorization: `Bearer ${token}` }
                 }
             )
-            setMessageCookie("Você pegou a flag! 🍪");
-            await fetchMinhasFlags()
+            const flagValue = res.data.flag || res.data || "valor_da_flag"
+            document.cookie = `flag=${flagValue}; path=/; SameSite=None; Secure`
+            setMessageCookie("Pegou a flag!")
+            setCookieStatus("success")
+            setTimeout(() => {
+                setMessageCookie("")
+                setCookieStatus("idle")
+            }, 2000)
         } catch (err) {
-            setMessageCookie("Erro ao pegar a flag!");
+            setMessageCookie("Erro ao pegar a flag!")
+            setCookieStatus("error")
+            setTimeout(() => {
+                setMessageCookie("")
+                setCookieStatus("idle")
+            }, 2000)
         }
     }
 
@@ -233,7 +244,7 @@ function SubmitFlag() {
                             </div>
                             <input
                                 ref={(el) => (flagRefs.current[flag.name] = el)}
-                                placeholder={`Digite a flag de ${flag.name}`}
+                                placeholder={`Digite a ${flag.name}`}
                                 type="text"
                                 className={inputClass}
                                 defaultValue={submittedValue ? submittedValue : ""}
@@ -241,10 +252,16 @@ function SubmitFlag() {
                             />
                             {flag.name === "flag7" && (
                                 <button
-                                    className={buttonClass}
+                                    className={
+                                        cookieStatus === "success"
+                                            ? "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-green-700 text-white"
+                                            : cookieStatus === "error"
+                                                ? "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-red-700 text-white"
+                                                : "w-full py-2 px-4 rounded-md font-semibold transition-all duration-300 bg-yellow-500 hover:bg-yellow-600 text-black"
+                                    }
                                     type="button"
                                     onClick={handleGetCookieFlag}
-                                    disabled={!!submittedValue || bloqueado}
+                                    disabled={bloqueado}
                                 >
                                     {messageCookie ? messageCookie : "Pegar uma flag grátis"}
                                 </button>

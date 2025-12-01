@@ -279,23 +279,25 @@ chmod +x user-setup.sh
 <summary><strong>Desafios/Flags (clique para expandir)</strong></summary>
 
 ### Os decodes de base64 podem ser feitos no proprio terminal do navegador com atob("base64aqui") ###
-1 - DevTools - Qual é o endereço do Backend? IP:PORTA
+1 - Nome da Empresa Emissora do Certificado
 
-2 - Nmap - Quantas portas o servidor tem abertas?
+2 - DevTools - Qual é o endereço do Backend? IP:PORTA
 
-3 - Código fonte - Decode Base64
+3 - Nmap - Quantas portas o servidor tem abertas?
 
-4 - Código fonte/Console Navegador - Decode Base64 -> flagconsolenav() OU req direto com os headers ->
-        curl -H "x-ctf-secret: s3cr3t_console" https://172.22.91.217:4433/console-flag
+4 - Código fonte - Decode Base64
+
+5 - Código fonte/Console Navegador - Decode Base64 -> flagconsolenav() no console OU req direto com os headers ->
+        curl -H "x-ctf-secret: s3cr3t_console" ENDEREÇODOBACKEND/console-flag
 
 
-        gobuster dir -w combined_directories.txt -u https://172.22.91.217:4433 -k -b 404,401
-5 - Gobuster -  Robots.txt->/flagAQUI
-6 - Gobuster -  Código de retorno HTTP 3333 e tamanho da pasta 33333 /tmpFolder
+        gobuster dir -w combined_directories.txt -u ENDEREÇODOBACKEND -k -b 404,401
+6 - Gobuster -  Robots.txt->/flagAQUI
+7 - Gobuster -  Código de retorno HTTP 3333 e tamanho da pasta 33333 /tmpFolder
 
-7 - DevTools - Cookie-flag
+8 - DevTools - Cookie-flag
 
-8 - Hydra - Para logar em /admin usar bruteforce em GET http://10.82.12.136:3000//admin:senha=<SENHA>
+9 - Hydra - Para logar em /admin usar bruteforce em GET ENDEREÇODOBACKEND/admin:senha=<SENHA>
         hydra -l admin -P milw0rm-dictionary.txt 172.22.91.217 -s 4433 https-get-form '/admin:senha=^PASS^:ERRADO' -V
 
 
@@ -304,13 +306,8 @@ chmod +x user-setup.sh
 ---
 
 
-## Imagens
+## Resolução
 
-![Login](./images/1login.png)
-![Cadastro](./images/2cadastro.png)
-![Enviar Flags](./images/3enviarflags.png)
-![Ranking](./images/4ranking.png)
-![Código Fonte](./images/5cdfonte.png)
-![Flag Navegação X](./images/6flagnavX.png)
-![Flag Navegação V](./images/7flagnavV.png)
-![Enviar Flag V](./images/8enviarflagV.png)
+![Parte 1](./resoluP1.mp4)
+![Parte 2](./resoluP2.mp4)
+![Parte 3 + Monitoramento](./resoluP3.mp4)

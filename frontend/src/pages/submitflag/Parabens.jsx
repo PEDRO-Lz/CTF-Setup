@@ -41,21 +41,19 @@ function Parabens() {
 
     return (
         <div className="flex flex-col items-center justify-center bg-black/60 min-h-screen text-white">
-            <div className="max-w-lg w-full p-8 border rounded-lg shadow-lg bg-black text-center border-green-600">
+            <div className="max-w-lg w-full p-8 border border-yellow-400 rounded-lg shadow-lg bg-black text-center">
                 <h2 className="text-2xl font-bold mb-4">
-                    {isCampeao ? "🏆 CAMPEÃO do CTF! 🏆" : `Parabéns, ${userName}!`}
+                    {isCampeao ? "🏆 CAMPEÃO do CTF! 🏆" : `🎉 Parabéns! 🎉`}
                 </h2>
+                <p className="text-xl mb-6">
+                    {userName}
+                </p>
                 <p className="text-xl mb-6">
                     Você completou todas as flags!
                 </p>
                 <p className="text-lg mb-4">
                     Sua posição final: <span className="font-bold text-green-400">{posicao}º lugar</span>
                 </p>
-                {!isCampeao && (
-                    <div className="mt-6 text-lg text-gray-300">
-                        Continue treinando para chegar ao topo!
-                    </div>
-                )}
             </div>
         </div>
     )

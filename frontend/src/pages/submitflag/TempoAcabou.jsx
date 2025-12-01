@@ -30,9 +30,9 @@ function TempoAcabou() {
 
     if (isCampeao) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white">
-                <div className="max-w-lg w-full p-8 border border-yellow-400 rounded-lg shadow-lg bg-black text-center">
-                    <h2 className="text-3xl font-bold mb-4">🏆 Você é o CAMPEÃO do CTF! 🏆</h2>
+            <div className="flex flex-col items-center justify-center min-h-screen bg-black/60 text-white">
+                <div className="max-w-lg w-full p-8 border border-green-500 rounded-lg shadow-lg bg-black text-center">
+                    <h2 className="text-3xl font-bold mb-4">🏆 CAMPEÃO do CTF! 🏆</h2>
                     <p className="text-xl mb-6">
                         Parabéns, {userName}! Você terminou em 1º lugar!
                     </p>
@@ -42,7 +42,7 @@ function TempoAcabou() {
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen bg-black text-white">
+        <div className="flex flex-col items-center justify-center min-h-screen bg-black/60 text-white">
             <div className="max-w-lg w-full p-8 border border-gray-400 rounded-lg shadow-lg bg-black text-center">
                 <h2 className="text-3xl font-bold mb-4">⏰ O tempo acabou!</h2>
                 <p className="text-xl mb-6">

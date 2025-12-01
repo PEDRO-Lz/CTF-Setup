@@ -28,8 +28,8 @@ router.post('/cadastro', publicLimiter, async (req, res) => {
             return res.status(409).json({ message: 'Nome de usuário já existe' })
         }
 
-        if((user.name).length > 25){
-            return res.status(400).json({ message: 'Nome deve ter até 25 caracteres'})
+        if ((user.name).length > 25) {
+            return res.status(400).json({ message: 'Nome deve ter até 25 caracteres' })
         }
 
         const salt = await bcrypt.genSalt(10)
@@ -116,7 +116,7 @@ router.get('/console-flag', publicLimiter, async (req, res) => {
     }
     try {
         const flag = await prisma.flag.findUnique({
-            where: { name: "flag4" }
+            where: { name: "flag5" }
         })
 
         if (!flag) {
