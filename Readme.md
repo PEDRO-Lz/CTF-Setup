@@ -308,6 +308,14 @@ chmod +x user-setup.sh
 
 ## Resolução
 
-![Parte 1](./resoluP1.mp4)
-![Parte 2](./resoluP2.mp4)
-![Parte 3 + Monitoramento](./resoluP3.mp4)
+**Parte 1**
+
+<video src="https://github.com/PEDRO-Lz/CTF-Setup/raw/master/resoluP1.mp4" controls width="600"></video>
+
+**Parte 2**
+
+<video src="https://github.com/PEDRO-Lz/CTF-Setup/raw/master/resoluP2.mp4" controls width="600"></video>
+
+**Parte 3 + Monitoramento**
+
+<video src="https://github.com/PEDRO-Lz/CTF-Setup/raw/master/resoluP3.mp4" controls width="600"></video>
